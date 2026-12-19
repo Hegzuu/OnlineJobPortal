@@ -40,7 +40,23 @@ public class Requirements {
         if (cv == null) {
             throw new IllegalArgumentException("CV cannot be null");
         }
-        return cv.getExperienceYears() >= minExperience;
+        boolean enoughExperience = cv.getExperienceYears() >= minExperience;
+        boolean enoughEducation = educationRank(cv.getEducation()) >= educationRank(education);
+        return enoughExperience && enoughEducation;
+    }
+
+    private int educationRank(String value) {
+        String v = value.trim().toLowerCase();
+        if (v.contains("phd") || v.contains("doctor")) {
+            return 3;
+        }
+        if (v.contains("master")) {
+            return 2;
+        }
+        if (v.contains("bachelor")) {
+            return 1;
+        }
+        return 0;
     }
 
     @Override
