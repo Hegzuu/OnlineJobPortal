@@ -51,9 +51,8 @@ public class User extends Person {
         if (job == null) {
             throw new IllegalArgumentException("Job cannot be null");
         }
-        Application app = new Application(getName() + "-" + job.getJobID(), "Pending");
-        System.out.println(getName() + " sent an application for " + job.getPositionName());
-        app.submit();
+        Application app = new Application(getName() + "-" + job.getJobID(), this, job);
+        System.out.println(getName() + " created a pending application for " + job.getPositionName());
         return app;
     }
 
