@@ -3,19 +3,13 @@ public class Requirements {
     private double minExperience;
     private String education;
 
-    public Requirements(
-            String description,
-            double minExperience,
-            String education
-    ) { 
+    public Requirements(String description, double minExperience, String education) {
         setDescription(description);
         setMinExperience(minExperience);
         setEducation(education);
     }
 
-    public String getDescription() {
-        return description;
-    }
+    public String getDescription() { return description; }
 
     public void setDescription(String description) {
         if (description == null || description.trim().isEmpty()) {
@@ -24,22 +18,16 @@ public class Requirements {
         this.description = description.trim();
     }
 
-    public double getMinExperience() {
-        return minExperience;
-    }
+    public double getMinExperience() { return minExperience; }
 
     public void setMinExperience(double minExperience) {
         if (!Double.isFinite(minExperience) || minExperience < 0) {
-            throw new IllegalArgumentException(
-                    "Minimum experience must be a non-negative number"
-            );
+            throw new IllegalArgumentException("Minimum experience must be a non-negative number");
         }
         this.minExperience = minExperience;
     }
 
-    public String getEducation() {
-        return education;
-    }
+    public String getEducation() { return education; }
 
     public void setEducation(String education) {
         if (education == null || education.trim().isEmpty()) {
@@ -48,10 +36,16 @@ public class Requirements {
         this.education = education.trim();
     }
 
+    public boolean isMetBy(CV cv) {
+        if (cv == null) {
+            throw new IllegalArgumentException("CV cannot be null");
+        }
+        return cv.getExperienceYears() >= minExperience;
+    }
+
     @Override
     public String toString() {
-        return description
-                + " (Minimum experience: " + minExperience
+        return description + " (Minimum experience: " + minExperience
                 + " years, Education: " + education + ")";
     }
 }
