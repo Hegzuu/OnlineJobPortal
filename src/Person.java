@@ -1,9 +1,9 @@
 public abstract class Person {
     private String name;
-    private double age;
+    private int age;
     private String password;
 
-    public Person(String name, double age, String password) {
+    public Person(String name, int age, String password) {
         setName(name);
         setAge(age);
         setPassword(password);
@@ -20,24 +20,24 @@ public abstract class Person {
         this.name = name.trim();
     }
 
-    public double getAge() {
+    public int getAge() {
         return age;
     }
 
-    public void setAge(double age) {
-        if (!Double.isFinite(age) || age < 0) {
-            throw new IllegalArgumentException("Age must be a non-negative number");
+    public void setAge(int age) {
+        if (age < 0 || age > 120) {
+            throw new IllegalArgumentException("Age must be between 0 and 120");
         }
         this.age = age;
     }
 
-    public String getPassword() {
-        return password;
+    public boolean checkPassword(String password) {
+        return password != null && this.password.equals(password);
     }
 
     public void setPassword(String password) {
-        if (password == null || password.trim().isEmpty()) {
-            throw new IllegalArgumentException("Password cannot be empty");
+        if (password == null || password.trim().length() < 6) {
+            throw new IllegalArgumentException("Password must be at least 6 characters");
         }
         this.password = password;
     }

@@ -1,22 +1,25 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class User extends Person {
-    private String CV;
+    private CV cv;
     private double expectedSalary;
 
-    public User(String name, double age, String password, String CV, double expectedSalary) {
+    public User(String name, int age, String password, CV cv, double expectedSalary) {
         super(name, age, password);
-        setCV(CV);
+        setCv(cv);
         setExpectedSalary(expectedSalary);
     }
 
-    public String getCV() {
-        return CV;
+    public CV getCv() {
+        return cv;
     }
 
-    public void setCV(String CV) {
-        if (CV == null || CV.trim().isEmpty()) {
-            throw new IllegalArgumentException("CV cannot be empty");
+    public void setCv(CV cv) {
+        if (cv == null) {
+            throw new IllegalArgumentException("CV cannot be null");
         }
-        this.CV = CV.trim();
+        this.cv = cv;
     }
 
     public double getExpectedSalary() {
@@ -25,22 +28,33 @@ public class User extends Person {
 
     public void setExpectedSalary(double expectedSalary) {
         if (!Double.isFinite(expectedSalary) || expectedSalary < 0) {
-            throw new IllegalArgumentException("Expected salary must be a non-negative number");
+            throw new IllegalArgumentException("Expected salary cannot be negative");
         }
         this.expectedSalary = expectedSalary;
     }
 
-    public void searchJob() {
-        System.out.println(getName() + " is searching for jobs...");
+    public List<AvailableJob> searchJobs(String keyword, List<AvailableJob> jobs) {
+        List<AvailableJob> results = new ArrayList<>();
+        if (jobs == null) {
+            return results;
+        }
+        String key = keyword == null ? "" : keyword.trim().toLowerCase();
+        for (AvailableJob job : jobs) {
+            if (key.isEmpty() || job.getPositionName().toLowerCase().contains(key)) {
+                results.add(job);
+            }
+        }
+        return results;
     }
 
-    public void sendApplication(AvailableJob job) {
+    public Application sendApplication(AvailableJob job) {
         if (job == null) {
             throw new IllegalArgumentException("Job cannot be null");
         }
         Application app = new Application(getName() + "-" + job.getJobID(), "Pending");
         System.out.println(getName() + " sent an application for " + job.getPositionName());
         app.submit();
+        return app;
     }
 
     @Override
