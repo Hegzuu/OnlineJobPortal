@@ -54,7 +54,7 @@ public class CV {
     }
 
     public void setExperienceYears(double experienceYears) {
-        if (!Double.isFinite(experienceYears) || experienceYears < 0) {
+        if (experienceYears < 0) {
             throw new IllegalArgumentException("Experience years cannot be negative");
         }
         this.experienceYears = experienceYears;

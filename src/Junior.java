@@ -7,7 +7,7 @@ public class Junior extends AvailableJob {
 
     @Override
     public double calculateBonus() {
-        return getExperience().calculateBonus(getSalary());
+        return getSalary() * 0.05;
     }
 
     @Override

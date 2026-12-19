@@ -27,7 +27,7 @@ public class Experience {
     }
 
     public void setMinYears(double minYears) {
-        if (!Double.isFinite(minYears) || minYears < 0) {
+        if (minYears < 0) {
             throw new IllegalArgumentException("Minimum years must be non-negative");
         }
         this.minYears = minYears;
@@ -38,7 +38,7 @@ public class Experience {
     }
 
     public void setBonusRate(double bonusRate) {
-        if (!Double.isFinite(bonusRate) || bonusRate < 0 || bonusRate > 1) {
+        if (bonusRate < 0 || bonusRate > 1) {
             throw new IllegalArgumentException("Bonus rate must be between 0 and 1");
         }
         this.bonusRate = bonusRate;
@@ -56,7 +56,7 @@ public class Experience {
     }
 
     public double calculateBonus(double salary) {
-        if (!Double.isFinite(salary) || salary < 0) {
+        if (salary < 0) {
             throw new IllegalArgumentException("Salary must be non-negative");
         }
         return salary * bonusRate;

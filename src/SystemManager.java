@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -41,7 +40,7 @@ public class SystemManager {
     }
 
     public List<AvailableJob> searchJobs(String keyword) {
-        if (keyword == null || keyword.trim().isEmpty()) throw new IllegalArgumentException("Search keyword cannot be empty");
+        if (keyword == null || keyword.trim().isEmpty()) return new ArrayList<AvailableJob>(jobs);
         String needle = keyword.trim().toLowerCase();
         List<AvailableJob> r = new ArrayList<>();
         for (AvailableJob job : jobs) if (job.getPositionName().toLowerCase().contains(needle)) r.add(job);
@@ -63,7 +62,7 @@ public class SystemManager {
     public Application submitApplication(User user, String jobID) {
         if (user == null) throw new IllegalArgumentException("User cannot be null");
         AvailableJob job = findJobById(jobID);
-        for (Application e : applications) if (e.getUser() == user && e.getJob() == job)
+        for (Application e : applications) if (e.getUser().getName().equalsIgnoreCase(user.getName()) && e.getJob().getJobID().equals(job.getJobID()))
             throw new IllegalStateException(user.getName() + " has already applied to job " + job.getJobID());
         registerUser(user);
         Application app = new Application("APP-" + nextApplicationNumber++, user, job);
@@ -77,11 +76,16 @@ public class SystemManager {
         Application app = findApplicationById(applicationID.trim());
         if (!"Pending".equalsIgnoreCase(app.getStatus()))
             throw new IllegalStateException("Application " + app.getApplicationID() + " is already submitted");
-        if (payments.contains(payment))
-            throw new IllegalStateException("Payment " + payment.getPaymentID() + " was already used");
-        if (Math.abs(payment.getAmount() - APPLICATION_FEE) > 0.001)
-            throw new IllegalArgumentException("Application fee is " + APPLICATION_FEE + ", payment amount must match it");
+        for (Payment used : payments) {
+            if (used.getPaymentID().equals(payment.getPaymentID())) {
+                throw new IllegalStateException("Payment " + payment.getPaymentID() + " was already used");
+            }
+        }
         boolean completed = payment.processPayment(APPLICATION_FEE);
+        if (!completed) {
+            throw new IllegalArgumentException("Application fee is " + APPLICATION_FEE
+                    + ", payment amount must match it. Payment status: " + payment.getStatus());
+        }
         if (completed) { payments.add(payment); app.setPayment(payment); app.submit(); }
         return completed;
     }
@@ -93,9 +97,9 @@ public class SystemManager {
     }
 
     public void sortJobs(Comparator<? super AvailableJob> comparator) { jobSorter.sortJobs(jobs, comparator); }
-    public List<Company> getCompanies() { return Collections.unmodifiableList(companies); }
-    public List<User> getUsers() { return Collections.unmodifiableList(users); }
-    public List<AvailableJob> getJobs() { return Collections.unmodifiableList(jobs); }
-    public List<Application> getApplications() { return Collections.unmodifiableList(applications); }
-    public List<Payment> getPayments() { return Collections.unmodifiableList(payments); }
+    public List<Company> getCompanies() { return new ArrayList<Company>(companies); }
+    public List<User> getUsers() { return new ArrayList<User>(users); }
+    public List<AvailableJob> getJobs() { return new ArrayList<AvailableJob>(jobs); }
+    public List<Application> getApplications() { return new ArrayList<Application>(applications); }
+    public List<Payment> getPayments() { return new ArrayList<Payment>(payments); }
 }

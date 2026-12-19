@@ -14,11 +14,14 @@ public class Expert extends AvailableJob {
             throw new IllegalArgumentException("Days off cannot be negative");
         }
         this.daysOff = daysOff;
+        if (getExperience() != null) {
+            getExperience().setDaysOff(daysOff);
+        }
     }
 
     @Override
     public double calculateBonus() {
-        return getExperience().calculateBonus(getSalary());
+        return getSalary() * 0.15;
     }
 
     @Override

@@ -48,8 +48,12 @@ public class App extends javafx.application.Application {
         level.setValue("Junior");
         Button postBtn = new Button("Post job");
 
+        ComboBox<String> payMethod = new ComboBox<String>();
+        payMethod.getItems().addAll("Fawry", "Visa");
+        payMethod.setValue("Fawry");
         Button applyBtn = new Button("Apply + Pay 100");
         Button reviewBtn = new Button("HR Review + Accept");
+        Button rejectBtn = new Button("HR Reject");
 
         searchBtn.setOnAction(e -> {
             try {
@@ -69,7 +73,6 @@ public class App extends javafx.application.Application {
             try {
                 double s = Double.parseDouble(salary.getText());
                 String id = "J" + jobCounter;
-                jobCounter++;
 
                 AvailableJob job;
                 if (level.getValue().equals("Senior")) {
@@ -83,6 +86,7 @@ public class App extends javafx.application.Application {
                 job.setCompany(company);
                 manager.registerJob(job);
                 company.postJob(job);
+                jobCounter++;
                 show(manager.getJobs());
                 status.setText("Posted " + id);
             } catch (Exception ex) {
@@ -99,8 +103,14 @@ public class App extends javafx.application.Application {
                 }
                 AvailableJob job = displayedJobs.get(i);
                 Application app = manager.submitApplication(user, job.getJobID());
-                Fawry payment = new Fawry("P" + paymentCounter,
-                        SystemManager.APPLICATION_FEE, "FW-" + paymentCounter);
+                Payment payment;
+                if (payMethod.getValue().equals("Visa")) {
+                    payment = new Visa("P" + paymentCounter,
+                            SystemManager.APPLICATION_FEE, "**** **** **** 1234");
+                } else {
+                    payment = new Fawry("P" + paymentCounter,
+                            SystemManager.APPLICATION_FEE, "FW-" + paymentCounter);
+                }
                 manager.processPayment(app.getApplicationID(), payment);
                 paymentCounter++;
                 status.setText(app.getApplicationID() + " " + app.getStatus());
@@ -129,9 +139,31 @@ public class App extends javafx.application.Application {
             }
         });
 
+        rejectBtn.setOnAction(e -> {
+            try {
+                Application app = null;
+                for (Application a : manager.getApplications()) {
+                    if (a.getStatus().equals("Submitted") || a.getStatus().equals("Reviewed")) {
+                        app = a;
+                        break;
+                    }
+                }
+                if (app == null) {
+                    throw new IllegalStateException("No application to reject");
+                }
+                if (app.getStatus().equals("Submitted")) {
+                    hr.reviewApplication(app);
+                }
+                hr.rejectApplication(app);
+                status.setText(app.getApplicationID() + " " + app.getStatus());
+            } catch (Exception ex) {
+                status.setText(ex.getMessage());
+            }
+        });
+
         HBox searchRow = new HBox(8, search, searchBtn, sortBtn);
         HBox postRow = new HBox(8, title, salary, level, postBtn);
-        HBox actionRow = new HBox(8, applyBtn, reviewBtn);
+        HBox actionRow = new HBox(8, payMethod, applyBtn, reviewBtn, rejectBtn);
 
         VBox root = new VBox(10, new Label("Online Job Portal"), searchRow,
                 jobList, postRow, actionRow, status);

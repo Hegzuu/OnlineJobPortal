@@ -12,12 +12,16 @@ public enum ApplicationStatus {
     public String getLabel() { return label; }
 
     public boolean canMoveTo(ApplicationStatus next) {
-        return switch (this) {
-            case PENDING -> next == SUBMITTED;
-            case SUBMITTED -> next == REVIEWED || next == ACCEPTED || next == REJECTED;
-            case REVIEWED -> next == ACCEPTED || next == REJECTED;
-            case ACCEPTED, REJECTED -> false;
-        };
+        switch (this) {
+            case PENDING:
+                return next == SUBMITTED;
+            case SUBMITTED:
+                return next == REVIEWED || next == ACCEPTED || next == REJECTED;
+            case REVIEWED:
+                return next == ACCEPTED || next == REJECTED;
+            default:
+                return false;
+        }
     }
 
     public static ApplicationStatus fromLabel(String label) {

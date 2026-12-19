@@ -21,7 +21,7 @@ public class Requirements {
     public double getMinExperience() { return minExperience; }
 
     public void setMinExperience(double minExperience) {
-        if (!Double.isFinite(minExperience) || minExperience < 0) {
+        if (minExperience < 0) {
             throw new IllegalArgumentException("Minimum experience must be a non-negative number");
         }
         this.minExperience = minExperience;

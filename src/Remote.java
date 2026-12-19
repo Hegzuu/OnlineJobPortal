@@ -31,7 +31,7 @@ public class Remote implements CompanyLocation {
     public double getWorkingHours() { return workingHours; }
 
     public void setWorkingHours(double workingHours) {
-        if (!Double.isFinite(workingHours) || workingHours <= 0 || workingHours > 24) {
+        if (workingHours <= 0 || workingHours > 24) {
             throw new IllegalArgumentException("Working hours must be between 0 and 24");
         }
         this.workingHours = workingHours;

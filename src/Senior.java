@@ -7,7 +7,7 @@ public class Senior extends AvailableJob {
 
     @Override
     public double calculateBonus() {
-        return getExperience().calculateBonus(getSalary());
+        return getSalary() * 0.10;
     }
 
     @Override

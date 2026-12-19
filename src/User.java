@@ -27,7 +27,7 @@ public class User extends Person {
     }
 
     public void setExpectedSalary(double expectedSalary) {
-        if (!Double.isFinite(expectedSalary) || expectedSalary < 0) {
+        if (expectedSalary < 0) {
             throw new IllegalArgumentException("Expected salary cannot be negative");
         }
         this.expectedSalary = expectedSalary;

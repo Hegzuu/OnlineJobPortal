@@ -25,7 +25,7 @@ public class Onsite implements CompanyLocation {
     public double getWorkingHours() { return workingHours; }
 
     public void setWorkingHours(double workingHours) {
-        if (!Double.isFinite(workingHours) || workingHours <= 0 || workingHours > 24) {
+        if (workingHours <= 0 || workingHours > 24) {
             throw new IllegalArgumentException("Working hours must be between 0 and 24");
         }
         this.workingHours = workingHours;
@@ -34,7 +34,7 @@ public class Onsite implements CompanyLocation {
     public double getCommuteHours() { return commuteHours; }
 
     public void setCommuteHours(double commuteHours) {
-        if (!Double.isFinite(commuteHours) || commuteHours < 0) {
+        if (commuteHours < 0) {
             throw new IllegalArgumentException("Commute hours cannot be negative");
         }
         this.commuteHours = commuteHours;

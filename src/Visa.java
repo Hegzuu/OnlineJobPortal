@@ -17,8 +17,13 @@ public class Visa extends Payment {
 
     @Override
     public boolean processPayment(double amount) {
-        if (!checkAmount(amount)) { markFailed(); return false; }
+        if (!checkAmount(amount)) {
+            markFailed();
+            System.out.println("Visa payment failed for card " + maskedCardNumber);
+            return false;
+        }
         markCompleted();
+        System.out.println("Visa receipt: paid " + amount + " with card " + maskedCardNumber);
         return true;
     }
 }

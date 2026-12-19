@@ -52,6 +52,7 @@ public class CompanyHR extends Person {
         if (app == null) {
             throw new IllegalArgumentException("Application cannot be null");
         }
+        requireOwnCompany(app, action);
         if (!"Submitted".equalsIgnoreCase(app.getStatus())) {
             throw new IllegalStateException(
                     "Cannot " + action + " application " + app.getApplicationID()
@@ -64,12 +65,21 @@ public class CompanyHR extends Person {
         if (app == null) {
             throw new IllegalArgumentException("Application cannot be null");
         }
+        requireOwnCompany(app, action);
         String status = app.getStatus();
         if (!"Submitted".equalsIgnoreCase(status) && !"Reviewed".equalsIgnoreCase(status)) {
             throw new IllegalStateException(
                     "Cannot " + action + " application " + app.getApplicationID()
                             + " because its status is " + status
                             + "; only Submitted or Reviewed applications can be decided");
+        }
+    }
+
+    private void requireOwnCompany(Application app, String action) {
+        if (company != null && app.getJob() != null && app.getJob().getCompany() != null
+                && !app.getJob().getCompany().getCompanyID().equals(company.getCompanyID())) {
+            throw new IllegalStateException("Cannot " + action + " application "
+                    + app.getApplicationID() + " because it belongs to another company");
         }
     }
 

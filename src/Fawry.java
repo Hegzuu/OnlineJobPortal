@@ -17,8 +17,13 @@ public class Fawry extends Payment {
 
     @Override
     public boolean processPayment(double amount) {
-        if (!checkAmount(amount)) { markFailed(); return false; }
+        if (!checkAmount(amount)) {
+            markFailed();
+            System.out.println("Fawry payment failed for reference " + referenceCode);
+            return false;
+        }
         markCompleted();
+        System.out.println("Fawry receipt: paid " + amount + " with reference " + referenceCode);
         return true;
     }
 }

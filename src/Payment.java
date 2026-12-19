@@ -22,7 +22,7 @@ public abstract class Payment implements Payable {
 
     public void setAmount(double amount) {
         if (isCompleted()) throw new IllegalStateException("Amount cannot change after payment is completed");
-        if (!Double.isFinite(amount) || amount <= 0) {
+        if (amount <= 0) {
             throw new IllegalArgumentException("Amount must be greater than zero");
         }
         this.amount = amount;
@@ -36,7 +36,7 @@ public abstract class Payment implements Payable {
     public boolean isCompleted() { return "COMPLETED".equalsIgnoreCase(status); }
 
     protected boolean checkAmount(double amount) {
-        if (!Double.isFinite(amount) || amount <= 0) {
+        if (amount <= 0) {
             throw new IllegalArgumentException("Amount must be greater than zero");
         }
         if (isCompleted()) throw new IllegalStateException("Payment " + paymentID + " was already completed");
