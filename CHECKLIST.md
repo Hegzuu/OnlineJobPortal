@@ -13,6 +13,13 @@ report was based on the older 18-class version, so its build order does not appl
 - .vscode/settings.json contains Amr's absolute JDK path; adjust locally,
   do not commit your own absolute path.
 
+## Done already
+
+- [x] Person and User fixed by Zeyad (started before this split; pushing to the
+      repo). Amr does not touch Person.java / User.java until that push lands,
+      then verify: login checks password, no public getPassword(), age as int,
+      CV handling. Anything missing there goes back on the list.
+
 ## Amr — flow and polymorphism fixes
 
 - [ ] Differentiate calculateBonus(): Junior 5%, Senior 10%, Expert 15% of salary.
@@ -27,7 +34,8 @@ report was based on the older 18-class version, so its build order does not appl
 - [ ] Remove Payable interface (CompanyLocation already satisfies the interface
       requirement); Payment stays abstract, Visa/Fawry inherit from it.
 - [ ] CV becomes its own class (summary, education, skills, experienceYears,
-      filePath) instead of a String in User.
+      filePath) instead of a String in User — only if Zeyad's User fix did not
+      already cover it; coordinate before touching User.java.
 - [ ] Experience as a composed part of AvailableJob (level, minYears,
       bonusRate, daysOff); Junior/Senior/Expert keep inheriting from AvailableJob.
 - [ ] Prepare to explain: SystemManager, exception handling, generic sorting,
