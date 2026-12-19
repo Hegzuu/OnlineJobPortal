@@ -1,49 +1,54 @@
 # Online Job Portal — Checklist (Amr & Zeyad)
 
-Deadline: Week 14, 20–26 Dec 2026. Only Amr and Zeyad are working on this.
+Updated 19 Dec 2026 after Zeyad's investigation report.
+Presentation week: 19–22 Dec 2026. Code + slides due on the LMS 24 hours before
+the presentation. JavaFX GUI is worth 2 marks.
+SystemManager and Main already exist and run (20 Java files) — the investigation
+report was based on the older 18-class version, so its build order does not apply.
 
-## Sharing setup (do first, together)
+## Rules
 
-- [ ] Create a private GitHub repo and push this folder (src/, README, AUDIT, CHECKLIST).
-- [ ] Add .gitignore: bin/, *.class (never commit compiled files).
-- [ ] Zeyad clones the repo; each person installs a JDK (17 or newer) and the
-      VS Code Extension Pack for Java. The .vscode/settings.json on Amr's PC points
-      to his NetBeans-bundled JDK by absolute path — it will NOT work on Zeyad's PC,
-      so Zeyad adjusts or deletes that path locally.
-- [ ] Rule: pull before starting, push after finishing a task, never edit the same
-      file at the same time. One task = one commit with a clear message.
+- Pull before starting, push after finishing a task, one task = one commit.
+- Never edit the same file at the same time.
+- .vscode/settings.json contains Amr's absolute JDK path; adjust locally,
+  do not commit your own absolute path.
 
-## Amr
+## Amr — flow and polymorphism fixes
 
-- [ ] Differentiate calculateBonus(): Junior / Senior / Expert each compute differently.
-- [ ] Differentiate calculateWorkingHours(): Remote vs Onsite behave differently.
-- [ ] Connect CompanyLocation to AvailableJob (location field) so Remote/Onsite are used.
+- [ ] Differentiate calculateBonus(): Junior 5%, Senior 10%, Expert 15% of salary.
+- [ ] Differentiate calculateWorkingHours(): Remote vs Onsite genuinely differ.
+- [ ] Connect CompanyLocation to AvailableJob (location field); Remote gains
+      country + insideCountry.
 - [ ] Fix User.sendApplication() so it cannot bypass SystemManager and payment.
 - [ ] Fix Company.postJob() so the job is registered and linked to its company.
-- [ ] HR review: only Submitted applications, with accept/reject.
-- [ ] Fixed application fee in SystemManager; wrong amount actually rejected.
+- [ ] HR review: only Submitted applications, accept/reject.
+- [ ] Fixed application fee in SystemManager; wrong amount actually rejected;
+      same amount check in Visa and Fawry; no exposed PIN/code getters.
+- [ ] Remove Payable interface (CompanyLocation already satisfies the interface
+      requirement); Payment stays abstract, Visa/Fawry inherit from it.
+- [ ] CV becomes its own class (summary, education, skills, experienceYears,
+      filePath) instead of a String in User.
+- [ ] Experience as a composed part of AvailableJob (level, minYears,
+      bonusRate, daysOff); Junior/Senior/Expert keep inheriting from AvailableJob.
 - [ ] Prepare to explain: SystemManager, exception handling, generic sorting,
-      why Person/Payment are abstract, why Payable/CompanyLocation are interfaces,
-      payment extension (company pays instead).
+      abstract class vs interface, payment extension (company pays instead).
 
-## Zeyad
+## Zeyad — GUI, UML, submission
 
-- [ ] Build the UI (graded): company posts jobs, user searches/applies/pays, HR reviews.
-      Console menu is acceptable; Swing is better if time allows.
-- [ ] Update the UML: add workingHours field to Remote/Onsite, show Application
-      linked to User and AvailableJob, add SystemManager's extra methods,
-      age as int, remove getPassword().
-- [ ] Search improvements: by level, salary range, company (not only position name).
-- [ ] Application status as enum with allowed transitions only.
-- [ ] Gather the scattered Drive files / final submission package; test the full
-      flow end to end on a clean clone.
-- [ ] Prepare to explain: UI flow, UML design choices, inheritance/polymorphism
-      in job levels and payment methods.
+- [ ] JavaFX GUI (2 marks): job list with search + sort, application form,
+      payment choice (Visa/Fawry), HR review view. GUI calls SystemManager only.
+- [ ] Update UML to match final code: workingHours field, Application linked to
+      User + AvailableJob, CV class, Experience composition, Remote country,
+      no Payable, age as int, no getPassword(), boolean not bool.
+- [ ] Application status enum with allowed transitions only.
+- [ ] Search improvements: by level, salary range, company.
+- [ ] Slides + roles for the 15-minute presentation; submit code + slides on
+      the LMS 24 hours before.
+- [ ] End-to-end test on a clean clone; final submission package.
+- [ ] Prepare to explain: GUI flow, UML choices, inheritance/polymorphism.
 
-## Together (final day)
+## Together, final
 
-- [ ] Full demo rehearsal: post jobs, sort, search, apply, pay, HR accepts/rejects,
-      plus one exception case.
-- [ ] Agree on one sentence explaining the payment (application activation fee)
-      and the extension answer (company could pay instead; Payment is independent).
-- [ ] Final zip/repo link for submission; confirm deadline and presentation format.
+- [ ] Full demo rehearsal incl. one exception case and wrong-amount payment.
+- [ ] Agree the one-sentence payment explanation + company-pays extension answer.
+- [ ] Confirm exact presentation slot and LMS deadline.
