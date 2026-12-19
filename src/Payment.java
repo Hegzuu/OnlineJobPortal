@@ -9,47 +9,38 @@ public abstract class Payment implements Payable {
         this.status = "PENDING";
     }
 
-    public String getPaymentID() {
-        return paymentID;
-    }
+    public String getPaymentID() { return paymentID; }
 
     public void setPaymentID(String paymentID) {
         if (paymentID == null || paymentID.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Payment ID cannot be empty"
-            );
+            throw new IllegalArgumentException("Payment ID cannot be empty");
         }
         this.paymentID = paymentID.trim();
     }
 
-    public double getAmount() {
-        return amount;
-    }
+    public double getAmount() { return amount; }
 
     public void setAmount(double amount) {
+        if (isCompleted()) throw new IllegalStateException("Amount cannot change after payment is completed");
         if (!Double.isFinite(amount) || amount <= 0) {
-            throw new IllegalArgumentException(
-                    "Amount must be greater than zero"
-            );
+            throw new IllegalArgumentException("Amount must be greater than zero");
         }
         this.amount = amount;
     }
 
-    public String getStatus() {
-        return status;
-    }
+    public String getStatus() { return status; }
 
-    public void setStatus(String status) {
-        if (status == null || status.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Status cannot be empty"
-            );
+    protected void markCompleted() { this.status = "COMPLETED"; }
+    protected void markFailed() { this.status = "FAILED"; }
+
+    public boolean isCompleted() { return "COMPLETED".equalsIgnoreCase(status); }
+
+    protected boolean checkAmount(double amount) {
+        if (!Double.isFinite(amount) || amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
         }
-        this.status = status.trim();
-    }
-
-    public boolean isCompleted() {
-        return "COMPLETED".equalsIgnoreCase(status);
+        if (isCompleted()) throw new IllegalStateException("Payment " + paymentID + " was already completed");
+        return Math.abs(amount - getAmount()) <= 0.001;
     }
 
     @Override

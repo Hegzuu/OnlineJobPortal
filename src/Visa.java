@@ -1,35 +1,24 @@
 public class Visa extends Payment {
-    private String pin;
+    private String maskedCardNumber;
 
-    public Visa(String paymentID, double amount, String pin) {
+    public Visa(String paymentID, double amount, String maskedCardNumber) {
         super(paymentID, amount);
-        setPin(pin);
+        setMaskedCardNumber(maskedCardNumber);
     }
 
-    public String getPin() {
-        return pin;
-    }
+    public String getMaskedCardNumber() { return maskedCardNumber; }
 
-    public void setPin(String pin) {
-        if (pin == null || pin.trim().isEmpty()) {
-            throw new IllegalArgumentException("PIN cannot be empty");
+    public void setMaskedCardNumber(String maskedCardNumber) {
+        if (maskedCardNumber == null || maskedCardNumber.trim().length() < 4) {
+            throw new IllegalArgumentException("Masked card number must show at least the last 4 digits");
         }
-        this.pin = pin.trim();
+        this.maskedCardNumber = maskedCardNumber.trim();
     }
 
     @Override
     public boolean processPayment(double amount) {
-        if (!Double.isFinite(amount) || amount <= 0) {
-            throw new IllegalArgumentException(
-                    "Amount must be greater than zero"
-            );
-        }
-
-        if (Math.abs(amount - getAmount()) > 0.001) {
-            return false;
-        }
-
-        setStatus("COMPLETED");
+        if (!checkAmount(amount)) { markFailed(); return false; }
+        markCompleted();
         return true;
     }
 }
