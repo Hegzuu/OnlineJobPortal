@@ -1,13 +1,13 @@
 public class Senior extends AvailableJob {
 
-    public Senior(String jobID, String positionName,
-                  double salary, double bonus) {
+    public Senior(String jobID, String positionName, double salary, double bonus) {
         super(jobID, positionName, salary, bonus);
+        setExperience(new Experience("Senior", 3, 0.10, 21));
     }
 
     @Override
     public double calculateBonus() {
-        return getBonus();
+        return getExperience().calculateBonus(getSalary());
     }
 
     @Override

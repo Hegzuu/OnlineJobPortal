@@ -1,13 +1,13 @@
 public class Junior extends AvailableJob {
 
-    public Junior(String jobID, String positionName,
-                  double salary, double bonus) {
+    public Junior(String jobID, String positionName, double salary, double bonus) {
         super(jobID, positionName, salary, bonus);
+        setExperience(new Experience("Junior", 0, 0.05, 14));
     }
 
     @Override
     public double calculateBonus() {
-        return getBonus();
+        return getExperience().calculateBonus(getSalary());
     }
 
     @Override
