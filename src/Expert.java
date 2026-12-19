@@ -1,8 +1,8 @@
 public class Expert extends AvailableJob {
     private int daysOff;
 
-    public Expert(String jobID, String positionName, double salary, double bonus, int daysOff) {
-        super(jobID, positionName, salary, bonus);
+    public Expert(String jobID, String positionName, double salary, int daysOff) {
+        super(jobID, positionName, salary);
         setDaysOff(daysOff);
         setExperience(new Experience("Expert", 7, 0.15, daysOff));
     }

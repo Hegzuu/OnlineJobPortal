@@ -1,7 +1,7 @@
 public class Senior extends AvailableJob {
 
-    public Senior(String jobID, String positionName, double salary, double bonus) {
-        super(jobID, positionName, salary, bonus);
+    public Senior(String jobID, String positionName, double salary) {
+        super(jobID, positionName, salary);
         setExperience(new Experience("Senior", 3, 0.10, 21));
     }
 

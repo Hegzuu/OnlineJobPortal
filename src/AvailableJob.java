@@ -6,18 +6,16 @@ public abstract class AvailableJob {
     private String jobID;
     private String positionName;
     private double salary;
-    private double bonus;
     private Company company;
     private CompanyLocation location;
     private Experience experience;
     private final List<Requirements> requirements;
 
-    public AvailableJob(String jobID, String positionName, double salary, double bonus) {
+    public AvailableJob(String jobID, String positionName, double salary) {
         this.requirements = new ArrayList<>();
         setJobID(jobID);
         setPositionName(positionName);
         setSalary(salary);
-        setBonus(bonus);
     }
 
     public String getJobID() { return jobID; }
@@ -47,14 +45,6 @@ public abstract class AvailableJob {
         this.salary = salary;
     }
 
-    public double getBonus() { return bonus; }
-
-    public void setBonus(double bonus) {
-        if (!Double.isFinite(bonus) || bonus < 0) {
-            throw new IllegalArgumentException("Bonus must be non-negative");
-        }
-        this.bonus = bonus;
-    }
 
     public Company getCompany() { return company; }
 

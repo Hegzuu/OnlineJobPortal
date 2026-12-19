@@ -12,12 +12,12 @@ public class Main {
         Remote remote = new Remote("Egypt", true, 8);
         company.addLocation(remote);
 
-        Junior junior = new Junior("J1", "Junior Java Developer", 15000, 1000);
+        Junior junior = new Junior("J1", "Junior Java Developer", 15000);
         junior.addRequirement(new Requirements("Java basics", 0, "Bachelor"));
         junior.setLocation(remote);
-        Senior senior = new Senior("J2", "Senior Java Developer", 40000, 5000);
+        Senior senior = new Senior("J2", "Senior Java Developer", 40000);
         senior.addRequirement(new Requirements("Spring Boot", 3, "Bachelor"));
-        Expert expert = new Expert("J3", "Expert Java Architect", 70000, 12000, 25);
+        Expert expert = new Expert("J3", "Expert Java Architect", 70000, 25);
         expert.addRequirement(new Requirements("System design", 7, "Master"));
         for (AvailableJob job : List.of(junior, senior, expert)) {
             job.setCompany(company);
@@ -51,7 +51,7 @@ public class Main {
         System.out.println("\n--- Exception handling demos ---");
         try { manager.submitApplication(amr, "J1"); } catch (IllegalStateException e) { System.out.println("Duplicate application rejected: " + e.getMessage()); }
         try { manager.findJobById("J99"); } catch (NoSuchElementException e) { System.out.println("Unknown job rejected: " + e.getMessage()); }
-        try { new Junior("", "Developer", -5000, 0); } catch (IllegalArgumentException e) { System.out.println("Invalid job rejected: " + e.getMessage()); }
+        try { new Junior("", "Developer", -5000); } catch (IllegalArgumentException e) { System.out.println("Invalid job rejected: " + e.getMessage()); }
         try { new User("Amr", 22, "pass123", null, -1); } catch (IllegalArgumentException e) { System.out.println("Invalid user rejected: " + e.getMessage()); }
     }
 }

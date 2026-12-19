@@ -22,7 +22,7 @@ public class App extends javafx.application.Application {
         Button postBtn = new Button("Post job");
         searchBtn.setOnAction(e -> { try { show(manager.searchJobs(search.getText())); } catch (Exception ex) { status.setText(ex.getMessage()); } });
         sortBtn.setOnAction(e -> { manager.sortJobs(JobSorter.bySalaryDescending()); show(manager.getJobs()); });
-        postBtn.setOnAction(e -> { try { double s = Double.parseDouble(salary.getText()); String id = "J" + jobCounter++; AvailableJob job = switch (level.getValue()) { case "Senior" -> new Senior(id, title.getText(), s, 0); case "Expert" -> new Expert(id, title.getText(), s, 0, 25); default -> new Junior(id, title.getText(), s, 0); }; job.setCompany(company); manager.registerJob(job); company.postJob(job); show(manager.getJobs()); status.setText("Posted " + id); } catch (Exception ex) { status.setText(ex.getMessage()); } });
+        postBtn.setOnAction(e -> { try { double s = Double.parseDouble(salary.getText()); String id = "J" + jobCounter++; AvailableJob job = switch (level.getValue()) { case "Senior" -> new Senior(id, title.getText(), s); case "Expert" -> new Expert(id, title.getText(), s, 25); default -> new Junior(id, title.getText(), s); }; job.setCompany(company); manager.registerJob(job); company.postJob(job); show(manager.getJobs()); status.setText("Posted " + id); } catch (Exception ex) { status.setText(ex.getMessage()); } });
         applyBtn.setOnAction(e -> { try { int i = jobList.getSelectionModel().getSelectedIndex(); if (i < 0) { status.setText("Select a job first"); return; } var job = displayedJobs.get(i); var app = manager.submitApplication(user, job.getJobID()); manager.processPayment(app.getApplicationID(), new Fawry("P" + paymentCounter, SystemManager.APPLICATION_FEE, "FW-" + paymentCounter)); paymentCounter++; status.setText(app.getApplicationID() + " " + app.getStatus()); } catch (Exception ex) { status.setText(ex.getMessage()); } });
         reviewBtn.setOnAction(e -> { try { var app = manager.getApplications().stream().filter(a -> a.getStatus().equals("Submitted")).findFirst().orElseThrow(() -> new IllegalStateException("No submitted application")); hr.reviewApplication(app); hr.acceptApplication(app); status.setText(app.getApplicationID() + " " + app.getStatus()); } catch (Exception ex) { status.setText(ex.getMessage()); } });
         VBox root = new VBox(10, new Label("Online Job Portal"), new HBox(8, search, searchBtn, sortBtn), jobList, new HBox(8, title, salary, level, postBtn), new HBox(8, applyBtn, reviewBtn), status);
@@ -34,9 +34,9 @@ public class App extends javafx.application.Application {
         company = new Company("C1", "TechCorp", "Nasr City, Cairo"); manager.registerCompany(company);
         hr = new CompanyHR("Malak", 30, "hr12345"); company.addHR(hr);
         Remote remote = new Remote("Egypt", true, 8); company.addLocation(remote);
-        Junior j = new Junior("J1", "Junior Java Developer", 15000, 0); j.setLocation(remote);
-        Senior s = new Senior("J2", "Senior Java Developer", 40000, 0);
-        Expert x = new Expert("J3", "Expert Java Architect", 70000, 0, 25);
+        Junior j = new Junior("J1", "Junior Java Developer", 15000); j.setLocation(remote);
+        Senior s = new Senior("J2", "Senior Java Developer", 40000);
+        Expert x = new Expert("J3", "Expert Java Architect", 70000, 25);
         for (AvailableJob job : java.util.List.of(j, s, x)) { job.setCompany(company); manager.registerJob(job); company.postJob(job); }
         CV cv = new CV("Java developer", "Bachelor", 1, "CV.pdf"); cv.addSkill("Java");
         user = new User("Amr", 22, "pass123", cv, 20000); manager.registerUser(user);
