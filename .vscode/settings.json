@@ -1,0 +1,19 @@
+{
+    "java.jdt.ls.java.home": "C:\\Program Files\\Apache NetBeans\\jdk",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-26",
+            "path": "C:\\Program Files\\Apache NetBeans\\jdk",
+            "default": true
+        }
+    ],
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "bin",
+    "code-runner.executorMap": {
+        "java": "cd $dir && & \"C:\\Program Files\\Apache NetBeans\\jdk\\bin\\javac.exe\" $fileName && & \"C:\\Program Files\\Apache NetBeans\\jdk\\bin\\java.exe\" $fileNameWithoutExt"
+    },
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:\\Program Files\\Apache NetBeans\\jdk",
+        "PATH": "C:\\Program Files\\Apache NetBeans\\jdk\\bin;${env:PATH}"
+    }
+}
